@@ -1,0 +1,25 @@
+/* rtl-toolkit 0.1. Every class follows the dir="rtl" or dir="ltr" attribute of the page. */
+
+/* Spacing. Change the size with --rtk-space, on :root or on one element. */
+.rtk-ms { margin-inline-start: var(--rtk-space, 1rem); }
+.rtk-me { margin-inline-end: var(--rtk-space, 1rem); }
+.rtk-ps { padding-inline-start: var(--rtk-space, 1rem); }
+.rtk-pe { padding-inline-end: var(--rtk-space, 1rem); }
+.rtk-ms-auto { margin-inline-start: auto; }
+.rtk-me-auto { margin-inline-end: auto; }
+
+/* Alignment, position and border. */
+.rtk-text-start { text-align: start; }
+.rtk-text-end { text-align: end; }
+.rtk-inset-start { inset-inline-start: 0; }
+.rtk-inset-end { inset-inline-end: 0; }
+.rtk-border-start { border-inline-start: var(--rtk-border, 1px solid currentColor); }
+.rtk-border-end { border-inline-end: var(--rtk-border, 1px solid currentColor); }
+
+/* Arrows and other icons that point along the line. Not for logos, clocks or check marks. */
+.rtk-flip { display: inline-block; }
+.rtk-flip:dir(rtl) { scale: -1 1; }
+
+/* Phone, email and date fields: typed left to right, but lined up with the RTL form.
+   The override is for ٠-٩, which would otherwise turn 2026-12-22 around. */
+[dir="rtl"] .rtk-ltr-value { direction: ltr; unicode-bidi: isolate-override; text-align: right; }

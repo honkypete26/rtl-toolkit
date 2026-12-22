@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rtl-toolkit demo</title>
+<link rel="stylesheet" href="../css/rtl-toolkit.css">
+<style>
+  :root {
+    --ink: #1d2433; --muted: #5a6375; --line: #c9cfda; --page: #f3f5f8; --accent: #0b5f57;
+    font: 1rem/1.6 system-ui, "Segoe UI", "Noto Sans Arabic", "Noto Sans Hebrew", sans-serif;
+    color: var(--ink); background: var(--page);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 68rem; padding: 2rem 1rem 3rem; }
+  h1 { margin: 0; font-size: 1.75rem; line-height: 1.2; }
+  h2 { margin: 0 0 .75rem; font-size: 1.05rem; }
+  h2 span { font-weight: 400; color: var(--muted); }
+  .intro { max-width: 40rem; margin: .5rem 0 1.5rem; color: var(--muted); }
+  nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+  nav a {
+    display: grid; place-items: center; min-height: 44px; padding: .5rem 1rem; border: 1px solid var(--line); border-radius: 6px;
+    background: #fff; color: inherit; text-decoration: none;
+  }
+  nav a[aria-current] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  :focus-visible { outline: 3px solid #e0901a; outline-offset: 2px; }
+  .pair { display: grid; gap: 1.5rem; }
+  @media (min-width: 48rem) { .pair { grid-template-columns: 1fr 1fr; } }
+  .pair > section { min-width: 0; }
+  form { padding: 1.25rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  form h3 { margin: 0 0 .75rem; font-size: 1.3rem; line-height: 1.5; }
+  .help { margin: 0 0 1rem; overflow-wrap: anywhere; }
+  label { display: block; margin-top: .9rem; font-weight: 600; }
+  input {
+    width: 100%; min-height: 44px; padding: .4rem .7rem; border: 1px solid #7d8798;
+    border-radius: 6px; font: inherit; color: inherit; background: #fff;
+  }
+  button {
+    min-height: 44px; margin-top: 1.25rem; padding: .4rem 1.1rem; border: 0; border-radius: 6px;
+    background: var(--accent); color: #fff; font: inherit; font-weight: 600;
+  }
+  svg { width: 1.1em; height: 1.1em; vertical-align: -.2em; }
+  output { display: block; margin-top: .25rem; font: .85rem/1.5 ui-monospace, Menlo, monospace; color: var(--muted); }
+  :lang(ur) { line-height: 2; }
+  [data-check]::after { content: "\00a0⚑"; color: #9a4b00; }
+  button [data-check]::after { color: inherit; }
+  .note { margin-top: 1.5rem; color: var(--muted); }
+
+  /* "Before": the left and right values many sites still use. "After" gets toolkit classes instead. */
+  .before .help { border-left: 4px solid var(--accent); padding-left: .8rem; }
+  .before svg { margin-left: .5rem; }
+  .after { --rtk-border: 4px solid var(--accent); }
+  .after .help { --rtk-space: .8rem; }
+  .after svg { --rtk-space: .5rem; }
+</style>
+</head>
+<body>
+<h1>rtl-toolkit</h1>
+<p class="intro">The same form twice. Both are translated and set to <code>dir="rtl"</code>. Only the second one uses the toolkit. Try typing your own numbers in the price field.</p>
+<nav id="languages" aria-label="Form language"></nav>
+<main class="pair">
+  <section class="before" aria-labelledby="before-heading">
+    <h2 id="before-heading">Before <span>translated only</span></h2>
+    <form></form>
+  </section>
+  <section class="after" aria-labelledby="after-heading">
+    <h2 id="after-heading">After <span>with rtl-toolkit</span></h2>
+    <form></form>
+  </section>
+</main>
+<p class="note"><span data-check></span> marks a translation that a native speaker has not checked yet. Corrections are welcome in <code>demo/translations.js</code>.</p>
+
+<template id="form">
+  <h3 data-text="title"></h3>
+  <p class="help" data-text="help"></p>
+  <label data-text="name"></label><input name="name" autocomplete="off">
+  <label data-text="phone"></label><input name="phone" type="tel" autocomplete="off">
+  <label data-text="price"></label><input name="price" inputmode="decimal" autocomplete="off">
+  <output dir="ltr"></output>
+  <label data-text="date"></label><input name="date" autocomplete="off">
+  <button type="button"><span data-text="next"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+</template>
+
+<script src="rtl-toolkit.iife.js"></script>
+<script src="translations.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
