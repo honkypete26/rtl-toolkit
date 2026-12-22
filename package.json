@@ -4,8 +4,8 @@
   "private": true,
   "description": "Small helpers for right-to-left websites: digits, number parsing, direction, mixed text and CSS.",
   "license": "MIT",
-  "author": "hilaltakal20-jpg",
-  "repository": "github:hilaltakal20-jpg/rtl-toolkit",
+  "author": "honkypete26",
+  "repository": "github:honkypete26/rtl-toolkit",
   "keywords": [
     "rtl",
     "bidi",

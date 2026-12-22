@@ -22,7 +22,7 @@ Works with any framework or none, and has no dependencies.
 It is not on npm yet. Install it from GitHub:
 
 ```sh
-npm install github:hilaltakal20-jpg/rtl-toolkit
+npm install github:honkypete26/rtl-toolkit
 ```
 
 ## Examples
