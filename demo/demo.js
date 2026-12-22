@@ -10,7 +10,7 @@ function fillForm(side, id) {
 
   for (const element of form.querySelectorAll("[data-text]")) {
     const key = element.dataset.text;
-    element.textContent = after ? isolateMixed(text[key]) : text[key];
+    element.textContent = after ? isolateMixed(localizeDigits(text[key], id)) : text[key];
     element.toggleAttribute("data-check", text.check.includes(key));
   }
   for (const input of form.querySelectorAll("input")) {
@@ -20,7 +20,7 @@ function fillForm(side, id) {
 
   const { name, phone, price, date } = form.elements;
   name.value = text.sampleName;
-  phone.value = "+1 202 555 0143";
+  phone.value = after ? localizeDigits("+1 202 555 0143", id) : "+1 202 555 0143";
   price.value = text.samplePrice;
   date.value = after ? localizeDigits("2026-12-22", id) : "2026-12-22";
 

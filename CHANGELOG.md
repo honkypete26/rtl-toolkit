@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Fixed: `localizeDigits` no longer changes digits inside emails and links
+- Demo: the help sentence and phone field use the digits of the language
+- README: how to turn phone numbers back before saving or dialling them
+
 ## 0.1.0 - 2026-12-22
 
 First version.

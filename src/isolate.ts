@@ -14,7 +14,7 @@ const NOT_AFTER_WORD = "(?<![\\p{L}\\p{M}\\p{N}])";
 
 const DONE = "[\\u2066-\\u2068][^\\u2069]*\\u2069";
 
-const LINK = "(?:https?://|www\\.)(?:\\([^\\s()]*\\)|[^\\s،؛؟()])*(?<![.,:;!?\"'»\\]}])";
+export const LINK = "(?:https?://|www\\.)(?:\\([^\\s()]*\\)|[^\\s،؛؟()])*(?<![.,:;!?\"'»\\]}])";
 
 // A word, email, @name, file name, C++ and so on. Punctuation counts only when more word follows,
 // so the full stop that ends the RTL sentence stays outside. A leading symbol does not count after

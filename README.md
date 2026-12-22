@@ -38,6 +38,12 @@ localizeDigits("2026", "ar-AE", "western"); // "2026", your choice wins
 convertDigits("۲۰۲۶", "western");           // "2026"
 ```
 
+`localizeDigits` leaves emails and links alone, so `ali24@example.com` keeps working. `convertDigits`
+changes every digit it finds.
+
+**Phone numbers:** before you save or dial one, turn it back with `convertDigits(text, "western")`.
+Phones and databases may not accept `+۱ ۲۰۲ ۵۵۵ ۰۱۴۳`.
+
 Many Arabic websites, for example in the UAE and North Africa, use 0-9. Pass `"western"` there.
 
 ### Reading numbers
@@ -72,6 +78,7 @@ detectDirection("123");       // "neutral"
 import { isolate, isolateMixed } from "rtl-toolkit";
 
 element.textContent = isolateMixed("با شماره +1 202 555 0143 تماس بگیرید");
+element.textContent = isolateMixed(localizeDigits(text, "prs")); // both: digits first, then order
 element.textContent = `${isolate(userName)} وارد شد`; // a name in any language
 ```
 

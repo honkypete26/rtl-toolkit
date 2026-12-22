@@ -1,61 +1,5 @@
 var RtlToolkit = (function(exports) {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
-	// src/digits.ts
-	const ZERO = {
-		western: 48,
-		arabic: 1632,
-		persian: 1776
-	};
-	const DEFAULTS = /* @__PURE__ */ new Map([
-		["ar", "arabic"],
-		["fa", "persian"],
-		["prs", "persian"],
-		["ps", "persian"],
-		["ur", "persian"]
-	]);
-	/** Convert every digit in the text. Everything else is left alone. */
-	function convertDigits(text, to) {
-		return text.replace(/[0-9٠-٩۰-۹]/g, (digit) => String.fromCharCode(ZERO[to] + (digit.charCodeAt(0) & 15)));
-	}
-	/** The usual digits for a language tag. Languages not listed above, Hebrew included, use western. */
-	function defaultDigits(language) {
-		return DEFAULTS.get(language.toLowerCase().split(/[-_]/)[0]) ?? "western";
-	}
-	/** Convert digits to the language's default, or to `digits` when given. */
-	function localizeDigits(text, language, digits = defaultDigits(language)) {
-		return convertDigits(text, digits);
-	}
-	// src/parse.ts
-	const MARKS = "\\u061C\\u200E\\u200F\\u202A-\\u202E\\u2066-\\u2069";
-	const EDGES = new RegExp(`^[\\s${MARKS}]+|(?<![\\s${MARKS}])[\\s${MARKS}]+$|(?<=^[\\s${MARKS}]*[+\\-−])[${MARKS}]+`, "g");
-	const THOUSANDS = "[1-9]\\d{0,2}([,٬])\\d{3}(?:\\1\\d{3})*";
-	const SOUTH_ASIAN = "[1-9]\\d?([,٬])(?:\\d{2}\\2)*\\d{3}";
-	const DECIMALS = "(?:[.٫]\\d+)?";
-	const STANDARD = new RegExp(`^[+\\-−]?(?:${THOUSANDS}|\\d+)${DECIMALS}$`);
-	const WITH_SOUTH_ASIAN = new RegExp(`^[+\\-−]?(?:${THOUSANDS}|${SOUTH_ASIAN}|\\d+)${DECIMALS}$`);
-	const fail = (reason) => ({
-		ok: false,
-		reason
-	});
-	/**
-	* Read a number typed with Western, Arabic or Persian digits.
-	* "," and "٬" separate thousands; "." and "٫" start the decimals.
-	*/
-	function parseNumber(text, options = {}) {
-		if (typeof text !== "string") return fail("invalid");
-		const number = convertDigits(text, "western").replace(EDGES, "");
-		if (number === "") return fail("empty");
-		if (!(options.southAsianGrouping ? WITH_SOUTH_ASIAN : STANDARD).test(number)) {
-			const onlyDigitsAndSeparators = /^[+\-−]?[\d.,٫٬]+$/.test(number) && /\d/.test(number);
-			return fail(onlyDigitsAndSeparators ? "unclear-separators" : "invalid");
-		}
-		const plain = number.replace(/[,٬]/g, "").replace("٫", ".").replace("−", "-");
-		if (plain.replace(/\D/g, "").replace(/^0+/, "").length > 15) return fail("too-many-digits");
-		return {
-			ok: true,
-			value: Number(plain)
-		};
-	}
 	// src/direction.ts
 	/** Scripts written right to left, as a fragment for use inside a regex character class. */
 	const RTL_SCRIPTS = "\\p{scx=Arabic}\\p{scx=Hebrew}\\p{scx=Syriac}\\p{scx=Thaana}\\p{scx=Nko}\\p{scx=Adlam}";
@@ -139,6 +83,67 @@ var RtlToolkit = (function(exports) {
 	*/
 	function isolateMixed(text) {
 		return text.replace(LTR_RUN, (run) => /^[\u2066-\u2068]/.test(run) ? run : isolate(run.replace(ARABIC_DIGIT_GAP, "$&‎"), "ltr"));
+	}
+	// src/digits.ts
+	const ZERO = {
+		western: 48,
+		arabic: 1632,
+		persian: 1776
+	};
+	const DEFAULTS = /* @__PURE__ */ new Map([
+		["ar", "arabic"],
+		["fa", "persian"],
+		["prs", "persian"],
+		["ps", "persian"],
+		["ur", "persian"]
+	]);
+	/** Convert every digit in the text. Everything else is left alone. */
+	function convertDigits(text, to) {
+		return text.replace(/[0-9٠-٩۰-۹]/g, (digit) => String.fromCharCode(ZERO[to] + (digit.charCodeAt(0) & 15)));
+	}
+	/** The usual digits for a language tag. Languages not listed above, Hebrew included, use western. */
+	function defaultDigits(language) {
+		return DEFAULTS.get(language.toLowerCase().split(/[-_]/)[0]) ?? "western";
+	}
+	const EMAIL_PART = "[\\p{L}\\p{M}\\p{N}-]+";
+	const ADDRESS_OR_DIGITS = new RegExp(`(${LINK}|${`(?<![\\p{L}\\p{M}\\p{N}._%+'-])[\\p{L}\\p{M}\\p{N}._%+'-]+@${EMAIL_PART}(?:\\.${EMAIL_PART})*\\.\\p{L}${EMAIL_PART}`}|(?<![A-Za-z0-9.-])[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}(?![A-Za-z0-9])(?:[/?#:][^\\s،؛؟()]*)?)|[0-9٠-٩۰-۹]+`, "gu");
+	/**
+	* Convert digits to the language's default, or to `digits` when given.
+	* Emails and links are left alone, because other digits would break them.
+	*/
+	function localizeDigits(text, language, digits = defaultDigits(language)) {
+		return text.replace(ADDRESS_OR_DIGITS, (match, address) => address ?? convertDigits(match, digits));
+	}
+	// src/parse.ts
+	const MARKS = "\\u061C\\u200E\\u200F\\u202A-\\u202E\\u2066-\\u2069";
+	const EDGES = new RegExp(`^[\\s${MARKS}]+|(?<![\\s${MARKS}])[\\s${MARKS}]+$|(?<=^[\\s${MARKS}]*[+\\-−])[${MARKS}]+`, "g");
+	const THOUSANDS = "[1-9]\\d{0,2}([,٬])\\d{3}(?:\\1\\d{3})*";
+	const SOUTH_ASIAN = "[1-9]\\d?([,٬])(?:\\d{2}\\2)*\\d{3}";
+	const DECIMALS = "(?:[.٫]\\d+)?";
+	const STANDARD = new RegExp(`^[+\\-−]?(?:${THOUSANDS}|\\d+)${DECIMALS}$`);
+	const WITH_SOUTH_ASIAN = new RegExp(`^[+\\-−]?(?:${THOUSANDS}|${SOUTH_ASIAN}|\\d+)${DECIMALS}$`);
+	const fail = (reason) => ({
+		ok: false,
+		reason
+	});
+	/**
+	* Read a number typed with Western, Arabic or Persian digits.
+	* "," and "٬" separate thousands; "." and "٫" start the decimals.
+	*/
+	function parseNumber(text, options = {}) {
+		if (typeof text !== "string") return fail("invalid");
+		const number = convertDigits(text, "western").replace(EDGES, "");
+		if (number === "") return fail("empty");
+		if (!(options.southAsianGrouping ? WITH_SOUTH_ASIAN : STANDARD).test(number)) {
+			const onlyDigitsAndSeparators = /^[+\-−]?[\d.,٫٬]+$/.test(number) && /\d/.test(number);
+			return fail(onlyDigitsAndSeparators ? "unclear-separators" : "invalid");
+		}
+		const plain = number.replace(/[,٬]/g, "").replace("٫", ".").replace("−", "-");
+		if (plain.replace(/\D/g, "").replace(/^0+/, "").length > 15) return fail("too-many-digits");
+		return {
+			ok: true,
+			value: Number(plain)
+		};
 	}
 	exports.convertDigits = convertDigits;
 	exports.defaultDigits = defaultDigits;
