@@ -9,14 +9,6 @@ const translations = {
     sampleName: "سارة أحمد", samplePrice: "١٢٬٣٤٥٫٦٧",
     check: ["help"],
   },
-  he: {
-    lang: "he", language: "עברית",
-    title: "טופס הזמנה",
-    help: "לעזרה, התקשרו למספר +1 202 555 0143 או כתבו אל help@example.com. משלוח Express עולה $12.50.",
-    name: "שם מלא", phone: "מספר טלפון", price: "מחיר", date: "תאריך", next: "המשך",
-    sampleName: "נועה לוי", samplePrice: "12,345.67",
-    check: ["help"],
-  },
   ur: {
     lang: "ur", language: "اردو",
     title: "آرڈر فارم",

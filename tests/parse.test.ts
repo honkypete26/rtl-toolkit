@@ -60,7 +60,7 @@ test("accepts South Asian grouping only when turned on", () => {
 });
 
 test("reads back what the browser's own number formatter writes", () => {
-  for (const language of ["ar-EG", "he", "ur", "fa", "fa-AF", "ps"]) {
+  for (const language of ["ar-EG", "ur", "fa", "fa-AF", "ps"]) {
     for (const value of [0, 7, -1234.5, 9876543.21]) {
       const text = new Intl.NumberFormat(language).format(value);
       expect(parseNumber(text), `${language} ${text}`).toEqual({ ok: true, value });

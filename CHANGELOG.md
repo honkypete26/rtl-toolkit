@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Removed: Hebrew. Its language tag and letters are no longer treated as right-to-left
 - Fixed: `localizeDigits` no longer changes digits inside emails and links
 - Demo: the help sentence and phone field use the digits of the language
 - README: how to turn phone numbers back before saving or dialling them

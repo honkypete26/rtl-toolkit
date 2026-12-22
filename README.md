@@ -1,6 +1,6 @@
 # rtl-toolkit
 
-Small helpers for websites in right-to-left languages: Arabic, Hebrew, Urdu, Persian, Dari and Pashto.
+Small helpers for websites in right-to-left languages: Arabic, Urdu, Persian, Dari and Pashto.
 Works with any framework or none, and has no dependencies.
 
 > **Early version (0.1).** Names and behaviour may still change. Some translations in the demo have
@@ -113,7 +113,6 @@ import "rtl-toolkit/css";
 | Language | Tags | Default digits |
 |---|---|---|
 | Arabic | `ar` | ٠١٢٣٤٥٦٧٨٩ |
-| Hebrew | `he` | 0123456789 |
 | Urdu | `ur` | ۰۱۲۳۴۵۶۷۸۹ |
 | Persian | `fa` | ۰۱۲۳۴۵۶۷۸۹ |
 | Dari | `prs`, `fa-AF` | ۰۱۲۳۴۵۶۷۸۹ |
@@ -128,7 +127,7 @@ Download the repo and open `demo/index.html` in a browser. No server or install 
 ## Roadmap
 
 - **0.2:** Solar Hijri (Hijri Shamsi) date picker
-- Translations checked by native speakers for all six languages
+- Translations checked by native speakers for all five languages
 - Release on npm
 
 ## Contributing

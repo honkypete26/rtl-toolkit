@@ -16,8 +16,8 @@ test("leaves letters, separators and empty text alone", () => {
 });
 
 test("picks a default by language", () => {
-  expect(["ar", "fa", "fa-AF", "prs", "ps", "ur", "he", "en"].map(defaultDigits)).toEqual([
-    "arabic", "persian", "persian", "persian", "persian", "persian", "western", "western",
+  expect(["ar", "fa", "fa-AF", "prs", "ps", "ur", "en"].map(defaultDigits)).toEqual([
+    "arabic", "persian", "persian", "persian", "persian", "persian", "western",
   ]);
   expect(localizeDigits("2026", "PS_AF")).toBe("۲۰۲۶");
 });

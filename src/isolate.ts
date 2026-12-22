@@ -18,7 +18,7 @@ export const LINK = "(?:https?://|www\\.)(?:\\([^\\s()]*\\)|[^\\s،؛؟()])*(?<!
 
 // A word, email, @name, file name, C++ and so on. Punctuation counts only when more word follows,
 // so the full stop that ends the RTL sentence stays outside. A leading symbol does not count after
-// a letter: the hyphen in "ב-PDF" belongs to the Hebrew.
+// a letter: the hyphen in "ال-PDF" belongs to the Arabic.
 const LETTER = `(?![${RTL_SCRIPTS}])\\p{L}`;
 const WORD_PART = `(?:${LETTER}|\\p{M}|${DIGIT}|[+#%*$€£¥])`;
 const WORD =

@@ -3,13 +3,13 @@ export type Direction = "rtl" | "ltr" | "neutral";
 /** Scripts written right to left, as a fragment for use inside a regex character class. */
 // Script_Extensions, not Script: the Arabic stretch mark "ـ" is shared between scripts.
 export const RTL_SCRIPTS =
-  "\\p{scx=Arabic}\\p{scx=Hebrew}\\p{scx=Syriac}\\p{scx=Thaana}\\p{scx=Nko}\\p{scx=Adlam}";
+  "\\p{scx=Arabic}\\p{scx=Syriac}\\p{scx=Thaana}\\p{scx=Nko}\\p{scx=Adlam}";
 
 const RTL_LANGUAGES = new Set([
-  "ar", "he", "iw", "ur", "fa", "prs", "ps",
-  "ckb", "dv", "sd", "ug", "yi",
+  "ar", "ur", "fa", "prs", "ps",
+  "ckb", "dv", "sd", "ug",
 ]);
-const RTL_SCRIPT_CODES = new Set(["arab", "hebr", "syrc", "thaa", "nkoo", "adlm"]);
+const RTL_SCRIPT_CODES = new Set(["arab", "syrc", "thaa", "nkoo", "adlm"]);
 
 /** `isRtlLanguage("fa-AF")` is true. A script in the tag wins: `"ar-Latn"` is false. */
 export function isRtlLanguage(language: string): boolean {

@@ -21,7 +21,7 @@ export function convertDigits(text: string, to: DigitSystem): string {
   );
 }
 
-/** The usual digits for a language tag. Languages not listed above, Hebrew included, use western. */
+/** The usual digits for a language tag. Languages not listed above use western. */
 export function defaultDigits(language: string): DigitSystem {
   return DEFAULTS.get(language.toLowerCase().split(/[-_]/)[0]) ?? "western";
 }

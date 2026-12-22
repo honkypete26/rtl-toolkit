@@ -2,11 +2,9 @@ var RtlToolkit = (function(exports) {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
 	// src/direction.ts
 	/** Scripts written right to left, as a fragment for use inside a regex character class. */
-	const RTL_SCRIPTS = "\\p{scx=Arabic}\\p{scx=Hebrew}\\p{scx=Syriac}\\p{scx=Thaana}\\p{scx=Nko}\\p{scx=Adlam}";
+	const RTL_SCRIPTS = "\\p{scx=Arabic}\\p{scx=Syriac}\\p{scx=Thaana}\\p{scx=Nko}\\p{scx=Adlam}";
 	const RTL_LANGUAGES = /* @__PURE__ */ new Set([
 		"ar",
-		"he",
-		"iw",
 		"ur",
 		"fa",
 		"prs",
@@ -14,12 +12,10 @@ var RtlToolkit = (function(exports) {
 		"ckb",
 		"dv",
 		"sd",
-		"ug",
-		"yi"
+		"ug"
 	]);
 	const RTL_SCRIPT_CODES = /* @__PURE__ */ new Set([
 		"arab",
-		"hebr",
 		"syrc",
 		"thaa",
 		"nkoo",
@@ -101,7 +97,7 @@ var RtlToolkit = (function(exports) {
 	function convertDigits(text, to) {
 		return text.replace(/[0-9٠-٩۰-۹]/g, (digit) => String.fromCharCode(ZERO[to] + (digit.charCodeAt(0) & 15)));
 	}
-	/** The usual digits for a language tag. Languages not listed above, Hebrew included, use western. */
+	/** The usual digits for a language tag. Languages not listed above use western. */
 	function defaultDigits(language) {
 		return DEFAULTS.get(language.toLowerCase().split(/[-_]/)[0]) ?? "western";
 	}
